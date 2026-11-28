@@ -1,0 +1,6 @@
+*.o
+*.a
+demo
+tests/test_list
+docs/html/
+docs/latex/

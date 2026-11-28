@@ -1,0 +1,7 @@
+PROJECT_NAME           = "C Foundry Repair Ticket Library"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = include/list.h
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_ALL            = YES
+QUIET                  = YES

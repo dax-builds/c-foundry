@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f6fa" />
+  <meta name="description" content="C Foundry — offline Ubuntu Vim, GCC, unit tests and evidence-based C learning." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>C Foundry — Vim + GCC</title>
+</head>
+<body>
+<svg aria-hidden="true" class="svg-icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h6"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l4-5 3 2 5-7"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+ <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM19.4 15a1.7 1.7 0 0 0 .35 1.89l.05.05-1.86 1.86-.05-.05A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.55V20h-3v-.05A1.7 1.7 0 0 0 11 18.4a1.7 1.7 0 0 0-1.89.35l-.05.05-1.86-1.86.05-.05A1.7 1.7 0 0 0 7.6 15a1.7 1.7 0 0 0-1.55-1H6v-3h.05A1.7 1.7 0 0 0 7.6 10a1.7 1.7 0 0 0-.35-1.89L7.2 8.06 9.06 6.2l.05.05A1.7 1.7 0 0 0 11 6.6a1.7 1.7 0 0 0 1-1.55V5h3v.05A1.7 1.7 0 0 0 16 6.6a1.7 1.7 0 0 0 1.89-.35l.05-.05 1.86 1.86-.05.05A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.55 1H21v3h-.05A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.5 -.5)"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2 5.7M3 18v-6h6"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+ <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22c4.5 0 7-3.3 7-7 0-2.7-1.5-5.3-3-6.5.1 3.2-2.3 3.3-2.3 3.3C14 8.2 12.4 4.1 9.5 2c.3 3.6-1.4 5.6-3.3 8.3C4.7 12.3 5 14.4 5 15c0 3.7 2.5 7 7 7Z"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1L12 18.3l-6.3 3.3 1.2-7.1-5.1-5 7.1-1L12 2Z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v5.8c0 5-3.4 8.7-8 10.2-4.6-1.5-8-5.2-8-10.2V6l8-4Z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M3 21l5.5-1.1L20 8.4 15.6 4 4.1 15.5 3 21Z"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.6.5l2.5-2.5a5 5 0 0 0-7.1-7.1l-2 2M14 11a5 5 0 0 0-7.6-.5l-2.5 2.5a5 5 0 0 0 7.1 7.1l2-2"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
+ <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3 6 2 2 3-3M11 7h10M3 15l2 2 3-3m3 2h10"/></symbol>
+ <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 11h7l-1 9 10-12h-7V2Z"/></symbol>
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9h.01"/></symbol>
+</svg>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#dashboard" aria-label="C Foundry dashboard"><span class="brand-mark">CF</span><span class="brand-type"><strong>C Foundry</strong></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav id="side-nav" class="side-nav" aria-label="Sections">
+      <a data-route="dashboard" class="nav-item active" href="#dashboard"><svg class="ico"><use href="#i-grid"/></svg><span>Overview</span></a>
+      <a data-route="today" class="nav-item" href="#today"><svg class="ico"><use href="#i-book"/></svg><span>Daily learning</span><span class="nav-dot"></span></a>
+      <a data-route="roadmap" class="nav-item" href="#roadmap"><svg class="ico"><use href="#i-map"/></svg><span>Roadmap</span></a>
+      <a data-route="practice" class="nav-item" href="#practice"><svg class="ico"><use href="#i-code"/></svg><span>Vim & GCC lab</span></a>
+      <a data-route="review" class="nav-item" href="#review"><svg class="ico"><use href="#i-rotate"/></svg><span>Debug & review</span><span id="review-dot" class="nav-count" hidden>0</span></a>
+      <a data-route="projects" class="nav-item" href="#projects"><svg class="ico"><use href="#i-layers"/></svg><span>Projects</span></a>
+      <a data-route="insights" class="nav-item" href="#insights"><svg class="ico"><use href="#i-chart"/></svg><span>Insights</span></a>
+    </nav>
+    <div class="workspace-label space-top">YOUR TOOLKIT</div>
+    <nav class="side-nav" aria-label="Tools">
+      <a data-route="library" class="nav-item" href="#library"><svg class="ico"><use href="#i-list"/></svg><span>Reference library</span></a>
+      <a data-route="settings" class="nav-item" href="#settings"><svg class="ico"><use href="#i-settings"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="side-bottom">
+      <div class="sidebar-progress" id="sidebar-progress"></div>
+      <div class="privacy-note"><span class="online-pulse"></span> Offline-first · Private by design</div>
+    </div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left"><span class="breadcrumb">YOUR WORKSPACE</span><span class="breadcrumb-sep">/</span><span id="breadcrumb-current">Overview</span></div>
+      <div class="topbar-right">
+        <button type="button" class="top-button search-button" id="open-search"><svg class="ico"><use href="#i-search"/></svg><span>Search lessons</span><kbd>Ctrl K</kbd></button>
+        <button type="button" class="top-icon" id="theme-toggle" aria-label="Toggle appearance"><svg class="ico"><use href="#i-moon"/></svg></button>
+        <button type="button" class="top-button" id="exit-app" data-act="exit" disabled>Exit C Foundry</button>
+        <div class="profile-chip"><span class="profile-avatar" id="profile-avatar">L</span><span id="profile-name">Learner</span></div>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+    <footer class="footer"><span>C Foundry <span class="footer-dot">•</span> Real code. Real verification. Local-only.</span><span>v2.0 · GCC evidence in SQLite · Offline</span></footer>
+  </div>
+</div>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+ <a href="#dashboard" data-route="dashboard"><svg class="ico"><use href="#i-grid"/></svg><span>Home</span></a>
+ <a href="#today" data-route="today"><svg class="ico"><use href="#i-book"/></svg><span>Learn</span></a>
+ <a href="#roadmap" data-route="roadmap"><svg class="ico"><use href="#i-map"/></svg><span>Roadmap</span></a>
+ <a href="#practice" data-route="practice"><svg class="ico"><use href="#i-code"/></svg><span>Practice</span></a>
+ <a href="#settings" data-route="settings"><svg class="ico"><use href="#i-settings"/></svg><span>More</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<script src="./curriculum.js"></script>
+<script src="./examples.js"></script>
+<script src="./app-v2.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+" C/FORM real Vim configuration; use :w to trigger automatic GCC verification.
+set nocompatible
+syntax on
+filetype plugin indent on
+set number
+set relativenumber
+set showmatch
+set ruler
+set showcmd
+set nowrap
+set scrolloff=4
+set noexpandtab
+set tabstop=8
+set shiftwidth=8
+set softtabstop=8
+set smartindent
+set cindent
+set textwidth=80
+set colorcolumn=81
+set backspace=indent,eol,start
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+set wildmenu
+set undofile
+set hidden
+set encoding=utf-8
+set fileformat=unix
+set laststatus=2
+set mouse=a
+set shortmess+=I
