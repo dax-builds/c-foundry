@@ -5,7 +5,7 @@
 Start with a program that prints two lines. By the end of the course, build a
 linked-list library and use it to manage a repair-ticket queue.
 
-[**Download the Ubuntu beta**](https://github.com/dax-builds/c-foundry/releases/tag/v0.1.0-beta.1) · [Setup guide](START-HERE.md) · [Course roadmap (PDF)](output/pdf/c-foundry-learning-roadmap.pdf)
+[**Download the Ubuntu beta**](https://github.com/dax-builds/c-foundry/releases/tag/v0.1.0-beta.1) · [Setup guide](START-HERE.md) · [Course roadmap (PDF)](docs/guides/c-foundry-learning-roadmap.pdf)
 
 ## Get your first program running
 
@@ -39,6 +39,6 @@ save your files and choose **Download ZIP backup** in Settings.
 | --- | --- |
 | Fix a setup problem or learn the Vim controls | [Setup guide](START-HERE.md) |
 | Restore a backup or develop the app | [Using and maintaining C Foundry](docs/USAGE.md) |
-| Read more about C, including K&R | [Optional reading](REFERENCES.md) |
+| Read more about C, including K&R | [Optional reading](docs/REFERENCES.md) |
 
 [MIT license](LICENSE)

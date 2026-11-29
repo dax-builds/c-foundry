@@ -11,7 +11,7 @@ If grading tools are unavailable, run `bash start.sh --doctor` from the app
 folder. If the port is busy, run `bash start.sh --port 8766`. Use the private
 link printed by the latest launch and keep it out of support reports.
 
-C Foundry checks [formatting conventions](../STYLE_POLICY.md) and builds
+C Foundry checks [formatting conventions](STYLE_POLICY.md) and builds
 submissions with strict C17 warnings. The grader runs compiler and test
 commands under Bubblewrap and systemd user resource limits. It requires a
 logged-in Ubuntu session with working cgroup v2 controllers. The beta is
@@ -30,14 +30,16 @@ bash start.sh --workspace /path/to/restored-workspace
 ```
 
 For a walkthrough of the workspace folders and starter files, see the
-[app guide (PDF)](../output/pdf/c-foundry-app-guide.pdf).
+[app guide (PDF)](guides/c-foundry-app-guide.pdf).
 
 ## Work on the project
 
+- `web/` contains the browser interface and offline assets.
+- `tools/` contains the optional desktop shortcut installer.
 - `backend/` contains the local server, runner, and grading missions.
 - `course-source/` contains the editable curriculum. After changing
   `course.txt`, run `python3 course-source/build_course.py .` from the repository
-  root to regenerate the JSON and browser data together.
+  root to regenerate the browser data in `web/`.
 - `project-starters/` contains the linked-list capstone scaffold.
 - `tests/` covers grading, backups, and local launch behavior. Run `make test`
   for the suite and `make release-check` on Ubuntu to require production grading.

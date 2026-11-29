@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="$HOME/.local/share/applications"
 mkdir -p "$TARGET"
 cat > "$TARGET/cform.desktop" <<EOD
@@ -10,7 +10,7 @@ Type=Application
 Name=C Foundry — Vim + GCC
 Comment=Real Vim + GCC, offline C programming progress
 Exec=/usr/bin/env bash "$APP_DIR/start.sh"
-Icon=$APP_DIR/assets/icon.svg
+Icon=$APP_DIR/web/assets/icon.svg
 Terminal=true
 Categories=Education;Development;
 StartupNotify=false

@@ -1,4 +1,4 @@
-"""Generate the public edition's course JSON and offline browser payload."""
+"""Generate the offline browser payload from the public course source."""
 
 import json
 from pathlib import Path
@@ -57,9 +57,7 @@ def build_course():
 
 def write_course(destination):
     course = build_course()
-    (destination / 'curriculum.json').write_text(
-        json.dumps(course, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (destination / 'curriculum.js').write_text(
+    (destination / 'web' / 'curriculum.js').write_text(
         'window.CFORM_DATA = ' + json.dumps(course, ensure_ascii=False, separators=(',', ':'))
         + ';\n', encoding='utf-8')
 

@@ -33,6 +33,7 @@ from runner import LOG_LIMIT, cancel_active, run_limited
 from style import lint as style_lint
 
 ROOT = Path(__file__).resolve().parent.parent
+WEB_ROOT = ROOT / 'web'
 LEGACY_WORKSPACE = ROOT / 'workspace'
 WORKSPACE = LEGACY_WORKSPACE
 STATE_DIR = WORKSPACE / '.cform'
@@ -574,8 +575,8 @@ class Handler(BaseHTTPRequestHandler):
         return json.loads(self.rfile.read(length) or b'{}')
 
     def _page(self, path):
-        target = ROOT / ('index.html' if path == '/' else path.lstrip('/'))
-        if path not in ALLOWED_STATIC or not target.is_file() or not target.resolve().is_relative_to(ROOT.resolve()):
+        target = WEB_ROOT / ('index.html' if path == '/' else path.lstrip('/'))
+        if path not in ALLOWED_STATIC or not target.is_file() or not target.resolve().is_relative_to(WEB_ROOT.resolve()):
             return self._json({'error': 'Not found'}, 404)
         ctype = ('text/html' if path in ('/', '/index.html') else 'application/javascript' if path.endswith('.js')
                  else 'text/css' if path.endswith('.css') else 'image/svg+xml' if path.endswith('.svg')
