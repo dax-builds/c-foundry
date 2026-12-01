@@ -31,21 +31,55 @@ you type. When installation finishes, run `bash start.sh` again. These
 packages need internet to install. Lessons and grading can run offline
 afterwards.
 
-## 3. Check that your work is being graded
+## 3. Get your first verified pass
 
-1. In the browser, open **Daily learning** and choose the first lesson.
-2. Open **Vim & GCC lab**, choose **Week 1**, and click **Open actual Vim**.
-   If an editor does not appear, copy the command shown on the page and
-   paste it into a new terminal.
-3. Press **i** to edit. When you have made a change, press **Esc**, type
-   **:w**, and press **Enter** to save.
-4. Return to the browser and look under **Compiler & test evidence**. A
-   compiler error is feedback you can work with. **Verified** after saving
-   the correct program confirms the whole save-and-grade workflow ran.
-   **Grading tools unavailable** means the app needs setup help. Run
-   `bash start.sh --doctor` in another terminal in the app folder.
-5. To finish, save your Vim file, click **Exit C Foundry** in the browser,
-   and confirm. In Vim, type **:q** and press **Enter** to close the editor.
+In the browser, open **Daily learning** and choose the first lesson. Then open
+**Vim & GCC lab**, select **Week 1**, and click **Open actual Vim**. If Vim
+doesn’t open, paste the command shown on the page into a new terminal.
+
+The Week 1 program should print exactly these two lines:
+
+```text
+Hello, C!
+I am learning programming.
+```
+
+The starter already includes `<stdio.h>` and `main`. Add one `puts` call per
+line immediately above `return 0;`. Each call prints the text inside its
+quotes and adds a newline.
+
+1. Press **Esc**, type `/return 0;`, and press **Enter** to find that line.
+2. Press **Shift+O** (the letter O) to open a line above it. Vim handles the
+   tab indentation. Type the first call, press **Enter**, then type the second.
+3. Press **Esc**, type `:w`, and press **Enter** to save.
+4. Return to the browser. After a few seconds, **Compiler & test evidence**
+   should show **Verified**, **All gates passed**, and one successful assertion.
+   Saving triggers the check automatically.
+
+<details>
+<summary>See the complete Week 1 program</summary>
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+	puts("Hello, C!");
+	puts("I am learning programming.");
+	return 0;
+}
+```
+
+</details>
+
+If GCC reports an error, start with the first line referring to
+`solution.c`. Check the quotes and semicolons on both calls. If compilation
+passes but the output doesn’t match, compare punctuation, capitalization, and
+extra spaces. For **Grading tools unavailable**, run `bash start.sh --doctor`
+in a terminal opened in the app folder.
+
+When you’re done, press **Esc**, type `:q`, and press **Enter** to close Vim.
+Click **Exit C Foundry** in the browser to stop the app.
 
 ## If the terminal closes or the page stays blank
 
